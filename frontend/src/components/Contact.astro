@@ -1,0 +1,90 @@
+---
+import SmartImage from './SmartImage.astro';
+import { site } from '../data/site';
+import { lifestyle } from '../data/lifestyle';
+---
+
+<section id="contact" class="section-anchor section-padding border-t border-gold-subtle bg-obsidian" aria-labelledby="contact-heading">
+  <div class="site-container">
+    <div class="premium-card mb-14 overflow-hidden">
+      <div class="grid lg:grid-cols-2">
+        <div class="relative min-h-[300px]">
+          <SmartImage src={lifestyle.contactBanner} alt="Luxury concierge" class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          <div class="image-overlay-side" />
+        </div>
+        <div class="flex flex-col justify-center p-8 lg:p-12">
+          <p class="section-label" data-i18n="contact.bannerLabel">Contact 24/7</p>
+          <p class="mt-4 font-display text-2xl text-champagne sm:text-3xl" data-i18n="contact.bannerTitle">Ready to book your transfer?</p>
+          <a href={`tel:${site.phoneTel}`} class="mt-6 inline-flex items-center gap-3 transition hover:opacity-90">
+            <span class="font-display text-3xl font-semibold text-gold sm:text-4xl">{site.phone}</span>
+          </a>
+          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex w-fit rounded-md border border-gold/30 bg-gold/5 px-5 py-3 text-xs font-bold uppercase tracking-[0.15em] text-gold transition hover:bg-gold/10" data-i18n="contact.bannerWa">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid min-w-0 gap-10 lg:grid-cols-2 lg:gap-14">
+      <div>
+        <p class="section-label" data-i18n="contact.label">Get in Touch</p>
+        <p id="contact-heading" class="mt-4 font-display text-3xl font-semibold text-champagne sm:text-4xl" data-i18n="contact.h2">Contact Our Concierge</p>
+        <p class="mt-6 leading-relaxed text-muted" data-i18n="contact.sub">Available around the clock.</p>
+        <ul class="mt-10 space-y-6">
+          <li><p class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="contact.phone">Phone</p><a href={`tel:${site.phoneTel}`} class="mt-1 block font-display text-xl text-gold">{site.phone}</a></li>
+          <li><p class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="contact.whatsapp">WhatsApp</p><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" class="mt-1 block text-lg text-gold" data-i18n="contact.messageUs">Message us</a></li>
+          <li><p class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="contact.email">Email</p><a href={`mailto:${site.email}`} class="mt-1 block text-lg text-gold">{site.email}</a></li>
+          <li><p class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="contact.address">Address</p><p class="mt-1 text-champagne/85">{site.address}</p></li>
+        </ul>
+      </div>
+      <form id="contact-form" class="glass-panel rounded-md p-8 lg:p-10" data-api-url={import.meta.env.PUBLIC_API_URL ?? 'http://localhost:8000'} novalidate>
+        <div>
+          <label for="contact-name" class="mb-2 block text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="contact.name">Full Name *</label>
+          <input type="text" id="contact-name" name="name" required autocomplete="name" class="w-full rounded-md border border-gold-subtle bg-obsidian px-4 py-3 text-champagne outline-none transition focus:border-gold/40" />
+        </div>
+        <div class="mt-5">
+          <label for="contact-email" class="mb-2 block text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="contact.email">Email *</label>
+          <input type="email" id="contact-email" name="email" required autocomplete="email" class="w-full rounded-md border border-gold-subtle bg-obsidian px-4 py-3 text-champagne outline-none transition focus:border-gold/40" />
+        </div>
+        <div class="mt-5">
+          <label for="contact-subject" class="mb-2 block text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="contact.subject">Subject *</label>
+          <input type="text" id="contact-subject" name="subject" required class="w-full rounded-md border border-gold-subtle bg-obsidian px-4 py-3 text-champagne outline-none transition focus:border-gold/40" />
+        </div>
+        <div class="mt-5">
+          <label for="contact-message" class="mb-2 block text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="contact.message">Message *</label>
+          <textarea id="contact-message" name="message" rows="5" required class="w-full resize-none rounded-md border border-gold-subtle bg-obsidian px-4 py-3 text-champagne outline-none transition focus:border-gold/40"></textarea>
+        </div>
+        <div id="contact-message-status" class="mt-4 hidden rounded-md border px-4 py-3 text-sm" role="status" aria-live="polite"></div>
+        <button type="submit" id="contact-submit" class="mt-8 w-full rounded-md bg-gold/90 py-4 text-xs font-bold uppercase tracking-[0.2em] text-obsidian transition hover:bg-gold disabled:opacity-60" data-i18n="contact.send">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const statusEl = document.getElementById('contact-message-status');
+  const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement;
+  const t = () => (window as unknown as { __I18N__?: Record<string, { contact?: Record<string, string> }> }).__I18N__?.[localStorage.getItem('cs-lang') || 'en']?.contact;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const strings = t();
+    submitBtn.disabled = true;
+    submitBtn.textContent = strings?.sending ?? 'Sending...';
+    try {
+      const res = await fetch(`${form.dataset.apiUrl}/api/v1/contact`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form).entries())) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(Array.isArray(data.detail) ? data.detail.map((d: { msg: string }) => d.msg).join(', ') : data.detail);
+      statusEl!.className = 'mt-4 rounded-md border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-gold';
+      statusEl!.textContent = strings?.success ?? 'Sent';
+      statusEl!.classList.remove('hidden');
+      form.reset();
+    } catch (err) {
+      statusEl!.className = 'mt-4 rounded-md border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300';
+      statusEl!.textContent = err instanceof Error ? err.message : (strings?.error ?? 'Error');
+      statusEl!.classList.remove('hidden');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = strings?.send ?? 'Send';
+    }
+  });
+</script>

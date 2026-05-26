@@ -1,0 +1,203 @@
+---
+import TunisiaMap from './TunisiaMap.astro';
+import SmartImage from './SmartImage.astro';
+import TransferTypeField from './TransferTypeField.astro';
+import OutboundJourneyFields from './OutboundJourneyFields.astro';
+import ReturnJourneyFields from './ReturnJourneyFields.astro';
+import { services, site } from '../data/site';
+import { bookingFleetPreview } from '../data/images';
+import { translations } from '../i18n/translations';
+
+const apiUrl = import.meta.env.PUBLIC_API_URL ?? 'http://localhost:8000';
+const fleetNames = translations.en.fleet.names;
+---
+
+<section id="booking" class="section-anchor section-padding border-t border-gold-subtle bg-black" aria-labelledby="booking-heading">
+  <div class="site-container">
+    <div class="mb-12 text-center lg:mb-14 lg:text-left">
+      <p class="section-label" data-i18n="booking.label">Reserve Your Journey</p>
+      <p id="booking-heading" class="mt-4 font-display text-3xl font-semibold text-champagne sm:text-4xl" data-i18n="booking.h2">Book Your Chauffeur</p>
+      <p class="mx-auto mt-4 max-w-2xl text-muted leading-relaxed lg:mx-0">
+        <span data-i18n="booking.sub">Select your route across Tunisia. Prefer to speak with us? Call</span>
+        <a href={`tel:${site.phoneTel}`} class="font-semibold text-gold hover:text-gold-light"> {site.phone}</a>.
+      </p>
+    </div>
+
+    <div class="grid min-w-0 gap-8 lg:grid-cols-2 lg:gap-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+      <div class="space-y-6">
+        <TunisiaMap />
+        <div class="glass-panel rounded-xl p-5">
+          <p class="text-[0.65rem] font-bold uppercase tracking-wider text-gold" data-i18n="booking.fleetPreview">Our Premium Fleet</p>
+          <p class="mt-1 text-xs text-muted" data-i18n="booking.fleetPreviewSub">Select your vehicle category when booking</p>
+          <div class="mt-4 grid grid-cols-3 gap-3">
+            {bookingFleetPreview.map((vehicle) => (
+              <figure class="fleet-card overflow-hidden">
+                <div class="fleet-img-wrap aspect-square bg-black">
+                  <SmartImage
+                    src={vehicle.image}
+                    alt={fleetNames[vehicle.nameKey as keyof typeof fleetNames]}
+                    altI18n={`fleet.names.${vehicle.nameKey}`}
+                    class="h-full w-full object-contain p-2"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption class="border-t border-gold-subtle/40 px-2 py-2 text-center text-[0.55rem] font-semibold uppercase tracking-wide text-champagne/90" data-i18n={`fleet.names.${vehicle.nameKey}`}>
+                  {fleetNames[vehicle.nameKey as keyof typeof fleetNames]}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-xl p-6 sm:p-8 lg:p-10">
+        <p class="mb-6 font-display text-xl font-semibold text-champagne" data-i18n="booking.formTitle">Booking Details</p>
+        <form id="booking-form" class="space-y-5" data-api-url={apiUrl} data-return-journey-form novalidate>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="booking-first-name" class="mb-2 block text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="booking.firstName">First Name *</label>
+              <input type="text" id="booking-first-name" name="first_name" required autocomplete="given-name" class="input-luxury" />
+            </div>
+            <div>
+              <label for="booking-last-name" class="mb-2 block text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="booking.lastName">Last Name *</label>
+              <input type="text" id="booking-last-name" name="last_name" required autocomplete="family-name" class="input-luxury" />
+            </div>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="booking-email" class="mb-2 block text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="booking.email">Email *</label>
+              <input type="email" id="booking-email" name="email" required autocomplete="email" class="input-luxury" />
+            </div>
+            <div>
+              <label for="booking-phone" class="mb-2 block text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="booking.phone">Phone *</label>
+              <input type="tel" id="booking-phone" name="phone" required autocomplete="tel" class="input-luxury" />
+            </div>
+          </div>
+          <div>
+            <label for="booking-service" class="mb-2 block text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="booking.service">Service Type *</label>
+            <select id="booking-service" name="service_type" required class="input-luxury">
+              <option value="" data-i18n="booking.selectService">Select a service</option>
+              {services.map((s) => (
+                <option value={s.id} data-i18n={`services.items.${s.id}.title`}>{s.title}</option>
+              ))}
+            </select>
+          </div>
+          <TransferTypeField idPrefix="booking" />
+          <OutboundJourneyFields idPrefix="booking" pickupName="pickup_location" dropoffName="dropoff_location" />
+          <ReturnJourneyFields idPrefix="booking" />
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="booking-date" class="mb-1.5 block text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="booking.date">Date *</label>
+              <input type="date" id="booking-date" name="pickup_date" required class="input-luxury" />
+            </div>
+            <div>
+              <label for="booking-time" class="mb-1.5 block text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="booking.time">Time *</label>
+              <input type="time" id="booking-time" name="pickup_time" required class="input-luxury" />
+            </div>
+          </div>
+          <div>
+            <label for="booking-passengers" class="mb-2 block text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="booking.passengers">Passengers</label>
+            <input type="number" id="booking-passengers" name="passengers" min="1" max="52" value="1" class="input-luxury" />
+          </div>
+          <div>
+            <label for="booking-notes" class="mb-2 block text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="booking.notes">Special Requests</label>
+            <textarea id="booking-notes" name="notes" rows="3" data-i18n-placeholder="booking.notesPlaceholder" placeholder="Flight number..." class="w-full resize-none rounded-md border border-gold-subtle bg-obsidian px-4 py-3 text-champagne outline-none transition focus:border-gold/40"></textarea>
+          </div>
+          <div id="booking-message" class="hidden rounded-md border px-4 py-3 text-sm" role="status" aria-live="polite"></div>
+          <button type="submit" id="booking-submit" class="btn-gold w-full disabled:opacity-60" data-i18n="booking.submit">Submit Booking Request</button>
+          <p class="text-center text-xs text-muted">
+            <span data-i18n="booking.whatsappBook">Or book via</span>
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" class="text-gold hover:text-gold-light"> WhatsApp</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('booking-form') as HTMLFormElement;
+  const messageEl = document.getElementById('booking-message');
+  const submitBtn = document.getElementById('booking-submit') as HTMLButtonElement;
+  const t = () => (window as unknown as { __I18N__?: Record<string, { booking?: Record<string, string> }> }).__I18N__?.[localStorage.getItem('cs-lang') || 'en']?.booking;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const apiUrl = form.dataset.apiUrl ?? 'http://localhost:8000';
+    const formData = new FormData(form);
+    const payload: Record<string, string | number> = Object.fromEntries(formData.entries());
+    payload.passengers = parseInt(String(payload.passengers || '1'), 10);
+    if (payload.transfer_type !== 'round_trip') {
+      delete payload.return_pickup_location;
+      delete payload.return_dropoff_location;
+    }
+    const strings = t();
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = strings?.submitting ?? 'Submitting...';
+    messageEl?.classList.add('hidden');
+
+    try {
+      const res = await fetch(`${apiUrl}/api/v1/bookings`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json();
+      if (!res.ok) {
+        const detail = Array.isArray(data.detail) ? data.detail.map((d: { message?: string; msg?: string }) => d.message ?? d.msg).join(', ') : data.detail;
+        throw new Error(detail ?? strings?.error);
+      }
+      messageEl!.className = 'rounded-md border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-gold';
+      messageEl!.textContent = strings?.success ?? 'Thank you!';
+      messageEl!.classList.remove('hidden');
+      form.reset();
+      const defaultTransfer = form.querySelector<HTMLInputElement>('#booking-transfer-one-way');
+      if (defaultTransfer) defaultTransfer.checked = true;
+      (window as unknown as { resetReturnJourney?: (f: HTMLFormElement) => void }).resetReturnJourney?.(form);
+    } catch (err) {
+      messageEl!.className = 'rounded-md border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300';
+      messageEl!.textContent = err instanceof Error ? err.message : (strings?.error ?? 'Error');
+      messageEl!.classList.remove('hidden');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = strings?.submit ?? 'Submit';
+    }
+  });
+
+  window.addEventListener('languagechange', () => {
+    const strings = t();
+    if (strings?.submit && submitBtn && !submitBtn.disabled) submitBtn.textContent = strings.submit;
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const prefill: Record<string, string> = {
+    pickup: 'pickup_location',
+    dropoff: 'dropoff_location',
+    date: 'pickup_date',
+    time: 'pickup_time',
+  };
+  for (const [from, to] of Object.entries(prefill)) {
+    const value = params.get(from);
+    if (value) {
+      const el = form.elements.namedItem(to) as HTMLInputElement | null;
+      if (el) el.value = value;
+    }
+  }
+  const transfer = params.get('transfer_type');
+  const returnPrefill: Record<string, string> = {
+    return_pickup: 'return_pickup_location',
+    return_dropoff: 'return_dropoff_location',
+  };
+  for (const [from, to] of Object.entries(returnPrefill)) {
+    const value = params.get(from);
+    if (value) {
+      const el = form.elements.namedItem(to) as HTMLInputElement | null;
+      if (el) el.value = value;
+    }
+  }
+  if (transfer === 'one_way' || transfer === 'round_trip') {
+    const radio = form.querySelector<HTMLInputElement>(`input[name="transfer_type"][value="${transfer}"]`);
+    if (radio) {
+      radio.checked = true;
+      radio.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }
+</script>

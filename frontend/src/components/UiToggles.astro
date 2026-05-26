@@ -1,0 +1,47 @@
+---
+import { languages } from '../i18n/translations';
+---
+
+<div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+  <div class="flex rounded-md border border-gold-subtle p-0.5" role="group" aria-label="Language" data-i18n-aria="lang.select">
+    {languages.map((lang) => (
+      <button
+        type="button"
+        data-lang-btn={lang.code}
+        class="lang-btn text-muted"
+        aria-current="false"
+      >
+        {lang.label}
+      </button>
+    ))}
+  </div>
+
+  <button
+    type="button"
+    data-theme-toggle
+    class="toggle-btn"
+    aria-pressed="true"
+    aria-label="Toggle theme"
+  >
+    <svg class="icon-sun hidden h-[1.1rem] w-[1.1rem]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+    </svg>
+    <svg class="icon-moon h-[1.1rem] w-[1.1rem]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+    </svg>
+  </button>
+</div>
+
+<script>
+  function syncThemeIcons() {
+    const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      btn.querySelector('.icon-sun')?.classList.toggle('hidden', dark);
+      btn.querySelector('.icon-moon')?.classList.toggle('hidden', !dark);
+    });
+  }
+  syncThemeIcons();
+  document.addEventListener('DOMContentLoaded', syncThemeIcons);
+  window.addEventListener('languagechange', syncThemeIcons);
+  new MutationObserver(syncThemeIcons).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+</script>

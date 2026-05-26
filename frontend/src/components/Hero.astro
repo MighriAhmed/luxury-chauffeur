@@ -1,0 +1,111 @@
+---
+import SmartImage from './SmartImage.astro';
+import FadeIn from './FadeIn.astro';
+import TransferTypeField from './TransferTypeField.astro';
+import OutboundJourneyFields from './OutboundJourneyFields.astro';
+import ReturnJourneyFields from './ReturnJourneyFields.astro';
+import { site } from '../data/site';
+import { heroVehicleImage } from '../data/images';
+import { translations } from '../i18n/translations';
+
+const h = translations.en.hero;
+---
+
+<section id="hero" class="section-anchor relative flex min-h-[100dvh] items-center overflow-hidden pt-[4.5rem] sm:pt-20" aria-labelledby="hero-heading">
+  <div class="absolute inset-0">
+    <SmartImage
+      src={heroVehicleImage}
+      alt="Mercedes-Benz luxury chauffeur vehicle"
+      altI18n="fleet.names.vipSedan"
+      class="h-full w-full scale-105 object-cover object-center"
+      loading="eager"
+      fetchpriority="high"
+      width={1920}
+      height={1080}
+    />
+    <div class="absolute inset-0 bg-black/50" />
+    <div class="image-overlay-side" />
+  </div>
+
+  <div class="site-container relative z-10 py-10 sm:py-16">
+    <div class="grid items-center gap-10 lg:grid-cols-[1fr_minmax(300px,400px)] lg:gap-10">
+      <div>
+        <p class="section-label mb-5 animate-fade-up" data-i18n="hero.label">{h.label}</p>
+        <h1 id="hero-heading" class="animate-fade-up-delay font-display text-3xl font-semibold leading-[1.1] text-white sm:text-5xl lg:text-6xl">
+          <span data-i18n="hero.h1">{h.h1}</span>
+          <span class="mt-1 block text-gradient-gold" data-i18n="hero.h1Accent">{h.h1Accent}</span>
+        </h1>
+        <p class="mt-5 animate-fade-up-delay text-sm font-medium uppercase tracking-[0.2em] text-champagne/70" data-i18n="hero.taglineShort">
+          {h.taglineShort}
+        </p>
+        <p class="mt-4 max-w-xl animate-fade-up-delay text-base leading-relaxed text-champagne/75" data-i18n="hero.sub">{h.sub}</p>
+
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row animate-fade-up-delay">
+          <a href="#booking" class="btn-gold" data-i18n="hero.reserve">{h.reserve}</a>
+          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" class="btn-outline-gold">
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            <span data-i18n="hero.whatsapp">{h.whatsapp}</span>
+          </a>
+        </div>
+
+        <dl class="mt-10 grid grid-cols-2 gap-4 border-t border-white/10 pt-8 sm:mt-14 sm:grid-cols-4 sm:gap-6 sm:pt-10">
+          <div class="text-center sm:text-left">
+            <dt class="sr-only" data-i18n="hero.stat1">{h.stat1}</dt>
+            <dd class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 text-gold sm:mx-0">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </dd>
+            <dd class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="hero.stat1">{h.stat1}</dd>
+          </div>
+          <div class="text-center sm:text-left">
+            <dd class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 text-gold sm:mx-0">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            </dd>
+            <dd class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="hero.stat2">{h.stat2}</dd>
+          </div>
+          <div class="text-center sm:text-left">
+            <dd class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 text-gold sm:mx-0">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16V6a1 1 0 00-1-1H4"/></svg>
+            </dd>
+            <dd class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="hero.stat3">{h.stat3}</dd>
+          </div>
+          <div class="text-center sm:text-left">
+            <dd class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 text-gold sm:mx-0">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </dd>
+            <dd class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="hero.stat4">{h.stat4}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <FadeIn class="w-full">
+        <div class="glass-panel rounded-xl p-6 sm:p-8">
+          <h2 class="font-display text-xl font-semibold text-champagne" data-i18n="hero.quoteTitle">{h.quoteTitle}</h2>
+          <form
+            id="hero-quote-form"
+            class="mt-6 space-y-5"
+            action="#booking"
+            method="get"
+            data-return-journey-form
+          >
+            <TransferTypeField idPrefix="hero" />
+            <OutboundJourneyFields idPrefix="hero" pickupName="pickup" dropoffName="dropoff" required={false} />
+            <ReturnJourneyFields idPrefix="hero" pickupName="return_pickup" dropoffName="return_dropoff" />
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="hero-date" class="mb-1.5 block text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="booking.date">Date</label>
+                <input type="date" id="hero-date" name="date" class="input-luxury" />
+              </div>
+              <div>
+                <label for="hero-time" class="mb-1.5 block text-[0.65rem] font-semibold uppercase tracking-wider text-muted" data-i18n="booking.time">Time</label>
+                <input type="time" id="hero-time" name="time" class="input-luxury" />
+              </div>
+            </div>
+            <button type="submit" class="btn-gold w-full" data-i18n="hero.quoteCta">{h.quoteCta}</button>
+          </form>
+        </div>
+      </FadeIn>
+    </div>
+  </div>
+</section>

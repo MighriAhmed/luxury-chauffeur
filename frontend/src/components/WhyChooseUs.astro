@@ -1,0 +1,55 @@
+---
+import FadeIn from './FadeIn.astro';
+import { translations } from '../i18n/translations';
+
+const w = translations.en.whyChooseUs;
+const icons = [
+  'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z',
+  'M12 19l9 2-9-18-9 18 9-2zm0 0v-8',
+  'M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm7-6V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11',
+  'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+  'M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z M13 16V6a1 1 0 00-1-1H4',
+  'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
+];
+---
+
+<section id="about" class="section-anchor section-padding border-y border-gold-subtle/40 bg-obsidian" aria-labelledby="why-heading">
+  <div class="site-container">
+    <FadeIn>
+      <div class="text-center">
+        <p class="section-label" data-i18n="whyChooseUs.label">{w.label}</p>
+        <h2 id="why-heading" class="mt-4 font-display text-3xl font-semibold text-champagne sm:text-4xl" data-i18n="whyChooseUs.h2">{w.h2}</h2>
+      </div>
+    </FadeIn>
+
+    <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {w.items.map((item, i) => (
+        <FadeIn delay={i * 0.06}>
+          <article class="glass-card h-full p-7" data-why-card={i}>
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-gold/30 bg-gold/5">
+              <svg class="h-6 w-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={icons[i]} />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-champagne" data-why-title>{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted" data-why-desc>{item.desc}</p>
+          </article>
+        </FadeIn>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  window.addEventListener('languagechange', (e) => {
+    const dict = window.__I18N__?.[e.detail?.lang];
+    const items = dict?.whyChooseUs?.items;
+    if (!items) return;
+    document.querySelectorAll('[data-why-card]').forEach((card, i) => {
+      const item = items[i];
+      if (!item) return;
+      card.querySelector('[data-why-title]')!.textContent = item.title;
+      card.querySelector('[data-why-desc]')!.textContent = item.desc;
+    });
+  });
+</script>

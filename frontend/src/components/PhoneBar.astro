@@ -1,0 +1,20 @@
+---
+import { site } from '../data/site';
+---
+
+<div class="fixed inset-x-0 top-0 z-[60] border-b border-gold/20 bg-gradient-to-r from-gold via-gold-light to-gold text-obsidian">
+  <div class="mx-auto flex max-w-7xl items-center justify-center gap-4 px-4 py-2 sm:justify-between sm:px-8">
+    <p class="hidden text-[0.65rem] font-semibold uppercase tracking-[0.35em] sm:block" data-i18n="phoneBar.tagline">
+      {site.name} · Tunisia
+    </p>
+    <a href={`tel:${site.phoneTel}`} class="flex items-center gap-2 text-sm font-semibold tracking-wide transition hover:opacity-80" aria-label={`Call ${site.phone}`}>
+      <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+      </svg>
+      {site.phone}
+    </a>
+    <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" class="hidden rounded-md bg-obsidian/10 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider transition hover:bg-obsidian/20 sm:block" data-i18n="phoneBar.whatsapp">
+      WhatsApp
+    </a>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 520" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="mapFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1a1e"/>
+      <stop offset="100%" stop-color="#111113"/>
+    </linearGradient>
+    <linearGradient id="goldGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c4a052" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#c4a052" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Simplified Tunisia outline -->
+  <path
+    d="M 48 12 L 118 8 L 195 22 L 268 48 L 298 95 L 305 155 L 292 220 L 275 290 L 248 360 L 210 420 L 165 465 L 115 495 L 72 508 L 42 480 L 28 420 L 22 350 L 18 280 L 15 210 L 18 140 L 28 75 Z"
+    fill="url(#mapFill)"
+    stroke="#c4a052"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+    opacity="0.95"
+  />
+  <!-- Region highlight -->
+  <path
+    d="M 95 55 L 175 45 L 245 75 L 265 130 L 250 200 L 220 260 L 180 300 L 130 320 L 85 300 L 70 240 L 75 170 L 85 110 Z"
+    fill="url(#goldGlow)"
+    stroke="#c4a052"
+    stroke-width="0.75"
+    stroke-opacity="0.4"
+  />
+  <!-- City markers -->
+  <g fill="#c4a052">
+    <circle cx="118" cy="95" r="5" fill="#c4a052"/>
+    <circle cx="118" cy="95" r="9" fill="none" stroke="#c4a052" stroke-width="1" opacity="0.5"/>
+    <circle cx="175" cy="175" r="4" opacity="0.85"/>
+    <circle cx="130" cy="280" r="4" opacity="0.85"/>
+    <circle cx="200" cy="380" r="4" opacity="0.7"/>
+    <circle cx="85" cy="420" r="4" opacity="0.7"/>
+  </g>
+  <!-- Labels -->
+  <text x="128" y="88" fill="#f7f4ee" font-family="system-ui,sans-serif" font-size="11" font-weight="600">Tunis</text>
+  <text x="183" y="172" fill="#9a9aa6" font-family="system-ui,sans-serif" font-size="9">Sousse</text>
+  <text x="138" y="277" fill="#9a9aa6" font-family="system-ui,sans-serif" font-size="9">Sfax</text>
+  <text x="208" y="377" fill="#9a9aa6" font-family="system-ui,sans-serif" font-size="9">Djerba</text>
+  <text x="55" y="415" fill="#9a9aa6" font-family="system-ui,sans-serif" font-size="9">Tozeur</text>
+</svg>

@@ -1,0 +1,66 @@
+---
+import SmartImage from './SmartImage.astro';
+import FadeIn from './FadeIn.astro';
+import {
+  fleetCategoryOrder,
+  getFleetByCategory,
+  type FleetCategory,
+} from '../data/images';
+import { translations } from '../i18n/translations';
+
+const fleetByCategory = getFleetByCategory();
+const fleetT = translations.en.fleet;
+---
+
+<section id="fleet-catalog" class="section-anchor section-padding bg-black" aria-labelledby="fleet-heading">
+  <div class="site-container">
+    <FadeIn>
+      <p class="section-label" data-i18n="fleet.label">{fleetT.label}</p>
+      <p id="fleet-heading" class="mt-4 font-display text-3xl font-semibold text-champagne sm:text-4xl lg:text-5xl" data-i18n="fleet.h2">{fleetT.h2}</p>
+    </FadeIn>
+
+    <nav class="mt-10 flex flex-wrap gap-2" aria-label="Fleet categories">
+      {fleetCategoryOrder.map((cat) => (
+        <a href={`#fleet-${cat.toLowerCase()}`} class="rounded-full border border-gold-subtle bg-charcoal px-4 py-2 text-[0.65rem] font-bold uppercase tracking-wider text-champagne/80 transition hover:border-gold hover:text-gold" data-i18n={`fleet.titles.${cat}`}>{fleetT.titles[cat]}</a>
+      ))}
+    </nav>
+
+    <div class="mt-14 space-y-20">
+      {fleetCategoryOrder.map((category) => {
+        const vehicles = fleetByCategory[category as FleetCategory];
+        if (!vehicles.length) return null;
+        return (
+          <div id={`fleet-${category.toLowerCase()}`} class="section-anchor">
+            <div class="mb-8 flex flex-col gap-2 border-b border-gold-subtle/50 pb-6 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p class="text-[0.7rem] font-bold uppercase tracking-[0.35em] text-gold" data-i18n={`fleet.titles.${category}`}>{fleetT.titles[category]}</p>
+                <p class="mt-2 text-sm text-muted" data-i18n={`fleet.cats.${category}`}>{fleetT.cats[category]}</p>
+              </div>
+            </div>
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {vehicles.map((vehicle, vi) => (
+                <FadeIn delay={vi * 0.05}>
+                  <article class="fleet-card h-full">
+                    <div class="fleet-img-wrap aspect-[16/10]">
+                      <SmartImage
+                        src={vehicle.image}
+                        alt={fleetT.names[vehicle.nameKey as keyof typeof fleetT.names]}
+                        altI18n={`fleet.names.${vehicle.nameKey}`}
+                        class="h-full w-full object-contain p-3"
+                        loading="lazy"
+                      />
+                      <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+                      <p class="absolute bottom-0 left-0 right-0 px-4 pb-4 font-display text-lg font-semibold text-white" data-i18n={`fleet.names.${vehicle.nameKey}`}>
+                        {fleetT.names[vehicle.nameKey as keyof typeof fleetT.names]}
+                      </p>
+                    </div>
+                  </article>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+---
+interface Props {
+  name?: string;
+  idPrefix?: string;
+  labelClass?: string;
+}
+
+const { name = 'transfer_type', idPrefix = 'transfer', labelClass = 'mb-2 block text-[0.65rem] font-semibold uppercase tracking-wider text-muted' } = Astro.props;
+---
+
+<div class="min-w-0">
+  <p class={labelClass} id={`${idPrefix}-transfer-type-label`} data-i18n="booking.transferType">Transfer Type *</p>
+  <div
+    class="transfer-type-segment"
+    role="radiogroup"
+    aria-labelledby={`${idPrefix}-transfer-type-label`}
+  >
+    <label class="transfer-type-segment-option" for={`${idPrefix}-transfer-one-way`}>
+      <input
+        type="radio"
+        id={`${idPrefix}-transfer-one-way`}
+        name={name}
+        value="one_way"
+        class="transfer-type-segment-input"
+        checked
+        required
+      />
+      <span class="transfer-type-segment-label" data-i18n="booking.transferOneWay">One Way</span>
+    </label>
+    <label class="transfer-type-segment-option" for={`${idPrefix}-transfer-round-trip`}>
+      <input
+        type="radio"
+        id={`${idPrefix}-transfer-round-trip`}
+        name={name}
+        value="round_trip"
+        class="transfer-type-segment-input"
+        required
+      />
+      <span class="transfer-type-segment-label" data-i18n="booking.transferRoundTrip">Return (Round Trip)</span>
+    </label>
+  </div>
+</div>

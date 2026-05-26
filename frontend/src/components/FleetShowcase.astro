@@ -1,0 +1,74 @@
+---
+import SmartImage from './SmartImage.astro';
+import FadeIn from './FadeIn.astro';
+import { featuredFleet } from '../data/images';
+import { translations } from '../i18n/translations';
+
+const fleetT = translations.en.fleet;
+const fs = translations.en.fleetShowcase;
+---
+
+<section id="fleet" class="section-anchor section-padding bg-charcoal" aria-labelledby="fleet-showcase-heading">
+  <div class="site-container">
+    <FadeIn>
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="section-label" data-i18n="fleet.label">{fleetT.label}</p>
+          <h2 id="fleet-showcase-heading" class="mt-3 font-display text-3xl font-semibold text-champagne sm:text-4xl" data-i18n="fleet.h2">
+            {fleetT.h2}
+          </h2>
+          <p class="mt-3 max-w-xl text-muted" data-i18n="fleet.sub">{fleetT.sub}</p>
+        </div>
+        <a href="#fleet-catalog" class="group inline-flex shrink-0 items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gold transition hover:text-gold-light">
+          <span data-i18n="fleetShowcase.viewAll">{fs.viewAll}</span>
+          <svg class="h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </FadeIn>
+
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      {featuredFleet.map((vehicle, i) => (
+        <FadeIn delay={i * 0.08}>
+          <article class="fleet-card group h-full">
+            <div class="fleet-img-wrap aspect-[4/3]">
+              <SmartImage
+                src={vehicle.image}
+                alt={fleetT.names[vehicle.nameKey]}
+                altI18n={`fleet.names.${vehicle.nameKey}`}
+                class="h-full w-full object-contain p-4"
+                loading="lazy"
+                width={600}
+                height={450}
+              />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+            </div>
+            <div class="border-t border-gold-subtle/40 p-5">
+              <p class="font-display text-lg font-semibold text-champagne" data-i18n={`fleet.names.${vehicle.nameKey}`}>
+                {fleetT.names[vehicle.nameKey]}
+              </p>
+              <p class="mt-0.5 text-[0.65rem] font-semibold uppercase tracking-wider text-gold" data-i18n={`fleet.titles.${vehicle.category}`}>
+                {fleetT.titles[vehicle.category]}
+              </p>
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-[0.65rem] text-muted">
+                <span class="flex items-center gap-1.5">
+                  <svg class="h-3.5 w-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                  {vehicle.passengers}
+                </span>
+                <span class="flex items-center gap-1.5">
+                  <svg class="h-3.5 w-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                  {vehicle.luggage}
+                </span>
+                <span class="font-semibold text-gold">
+                  <span data-i18n="fleetShowcase.from">{fs.from}</span>
+                </span>
+              </div>
+              <a href="#booking" class="mt-4 block text-center text-[0.65rem] font-bold uppercase tracking-[0.15em] text-gold/90 transition hover:text-gold" data-i18n="nav.book">
+                Book
+              </a>
+            </div>
+          </article>
+        </FadeIn>
+      ))}
+    </div>
+  </div>
+</section>

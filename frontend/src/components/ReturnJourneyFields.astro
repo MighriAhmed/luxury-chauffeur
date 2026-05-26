@@ -1,0 +1,66 @@
+---
+interface Props {
+  idPrefix?: string;
+  pickupName?: string;
+  dropoffName?: string;
+}
+
+const idPrefix = Astro.props.idPrefix ?? 'booking';
+const pickupName = Astro.props.pickupName ?? 'return_pickup_location';
+const dropoffName = Astro.props.dropoffName ?? 'return_dropoff_location';
+---
+
+<div
+  id={`${idPrefix}-return-journey-panel`}
+  class="return-journey-panel"
+  data-return-journey-panel
+  aria-hidden="true"
+  data-state="closed"
+>
+  <div class="return-journey-panel-inner">
+    <div class="return-journey-card">
+      <div class="return-journey-header">
+        <span class="return-journey-badge" aria-hidden="true">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+          </svg>
+        </span>
+        <p class="font-display text-base font-semibold text-champagne" data-i18n="booking.returnJourney">Return Journey</p>
+      </div>
+      <div class="return-journey-fields space-y-5">
+        <div>
+          <label for={`${idPrefix}-return-pickup`} class="mb-1.5 flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-wider text-muted">
+            <svg class="h-3.5 w-3.5 shrink-0 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+            <span data-i18n="booking.returnPickup">Return Pickup Location *</span>
+          </label>
+          <input
+            type="text"
+            id={`${idPrefix}-return-pickup`}
+            name={pickupName}
+            data-return-field
+            data-i18n-placeholder="booking.returnPickupPh"
+            placeholder="e.g. Sidi Bou Said"
+            class="input-luxury"
+            disabled
+          />
+        </div>
+        <div>
+          <label for={`${idPrefix}-return-dropoff`} class="mb-1.5 flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-wider text-muted">
+            <svg class="h-3.5 w-3.5 shrink-0 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+            <span data-i18n="booking.returnDropoff">Return Drop-off Location *</span>
+          </label>
+          <input
+            type="text"
+            id={`${idPrefix}-return-dropoff`}
+            name={dropoffName}
+            data-return-field
+            data-i18n-placeholder="booking.returnDropoffPh"
+            placeholder="e.g. Tunis-Carthage Airport"
+            class="input-luxury"
+            disabled
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

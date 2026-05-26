@@ -1,0 +1,86 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { site } from '../data/site';
+---
+
+<LegalLayout
+  title="Terms and Conditions | Chauffeur Service"
+  description="Terms and Conditions for Chauffeur Service luxury chauffeur and airport transfer services in Tunisia."
+>
+  <h1 class="font-display text-4xl font-semibold text-champagne">Terms and Conditions</h1>
+  <p class="mt-4 text-sm text-muted">Chauffeur Service — Luxury Transportation in Tunisia</p>
+
+  <div class="prose-legal mt-12 space-y-10 text-muted">
+    <section class="rounded-sm border border-gold/30 bg-gold/5 p-6">
+      <h2 class="font-display text-xl font-semibold text-gold">Want to Change or Need Assistance?</h2>
+      <p class="mt-3">
+        For any booking changes or assistance, please contact us only via WhatsApp:
+      </p>
+      <a
+        href={site.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-4 inline-flex items-center gap-2 font-display text-2xl font-semibold text-gold hover:text-gold-light"
+      >
+        📱 {site.phone}
+      </a>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl font-semibold text-champagne">Cancellation Policy</h2>
+      <p class="mt-4">
+        We offer <strong class="text-champagne">free cancellation with a full refund</strong> if you cancel at least 24 hours before your scheduled pickup.
+      </p>
+      <p class="mt-3">
+        Cancellations made less than 24 hours before pickup may be subject to charges.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl font-semibold text-champagne">Waiting Time</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-6">
+        <li>One hour of <strong class="text-champagne">free waiting time</strong> is included after your flight lands.</li>
+        <li>Waiting time starts only after landing.</li>
+        <li>Additional fees may apply: <strong class="text-champagne">5 EUR per 30 minutes</strong> beyond the free waiting period.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl font-semibold text-champagne">Flight Tracking</h2>
+      <p class="mt-4">
+        Our drivers will track your flight using the flight number you provide to ensure on-time pickup, even in case of delays.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl font-semibold text-champagne">Pickup Instructions</h2>
+      <p class="mt-4">
+        Upon arrival, your driver will be waiting in the arrivals area, holding a sign with your name.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl font-semibold text-champagne">General Terms</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-6">
+        <li>Prices are quoted in <strong class="text-champagne">EUR</strong> unless otherwise stated.</li>
+        <li>Please ensure that all booking details (flight number, contact information, pickup time) are accurate.</li>
+        <li>All services are subject to vehicle availability and road conditions.</li>
+        <li>Chauffeur Service reserves the right to substitute a vehicle of equal or higher category when necessary.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="font-display text-2xl font-semibold text-champagne">Contact</h2>
+      <ul class="mt-4 space-y-2">
+        <li>Phone: <a href={`tel:${site.phoneTel}`} class="text-gold hover:text-gold-light">📞 {site.phone}</a></li>
+        <li>WhatsApp: <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" class="text-gold hover:text-gold-light">{site.phone}</a></li>
+        <li>Email: <a href={`mailto:${site.email}`} class="text-gold hover:text-gold-light">{site.email}</a></li>
+        <li>Address: {site.address}</li>
+      </ul>
+    </section>
+
+    <p class="text-sm">
+      See also our <a href="/privacy-policy" class="text-gold hover:text-gold-light">Privacy Policy</a>.
+    </p>
+  </div>
+</LegalLayout>

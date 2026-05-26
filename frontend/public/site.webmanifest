@@ -1,0 +1,16 @@
+{
+  "name": "Chauffeur Service",
+  "short_name": "Chauffeur",
+  "description": "Luxury private transportation in Tunisia",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "theme_color": "#080809",
+  "background_color": "#080809",
+  "display": "standalone"
+}

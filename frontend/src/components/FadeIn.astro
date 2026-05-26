@@ -1,0 +1,14 @@
+---
+interface Props {
+  class?: string;
+  /** Animation delay in seconds */
+  delay?: number;
+}
+
+const { class: className = '', delay = 0 } = Astro.props;
+const style = delay > 0 ? `transition-delay: ${delay}s` : undefined;
+---
+
+<div class:list={['fade-in-on-scroll', className]} style={style}>
+  <slot />
+</div>

@@ -1,0 +1,38 @@
+---
+import FadeIn from './FadeIn.astro';
+import { translations } from '../i18n/translations';
+
+const t = translations.en.testimonials;
+const stars = '★★★★★';
+---
+
+<section id="testimonials" class="section-anchor section-padding bg-obsidian" aria-labelledby="testimonials-heading">
+  <div class="site-container">
+    <FadeIn>
+      <div class="text-center">
+        <p class="section-label" data-i18n="testimonials.label">{t.label}</p>
+        <p id="testimonials-heading" class="mt-4 font-display text-3xl font-semibold text-champagne sm:text-4xl" data-i18n="testimonials.h2">{t.h2}</p>
+      </div>
+    </FadeIn>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+      {t.items.map((item, i) => (
+        <FadeIn delay={i * 0.1}>
+          <blockquote class="glass-card flex h-full flex-col p-8" data-testimonial-card>
+            <p class="star-gold text-sm tracking-widest" aria-hidden="true">{stars}</p>
+            <p class="mt-5 flex-1 text-sm leading-relaxed text-champagne/85" data-t-quote>"{item.quote}"</p>
+            <footer class="mt-8 flex items-center gap-4 border-t border-gold-subtle/40 pt-6">
+              <div class="flex h-11 w-11 items-center justify-center rounded-full border border-gold/30 bg-gold/10 font-display text-lg font-semibold text-gold">
+                {item.author.charAt(0)}
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-champagne" data-t-author>{item.author}</p>
+                <p class="text-xs text-muted" data-t-role>{item.role}</p>
+              </div>
+            </footer>
+          </blockquote>
+        </FadeIn>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import FleetShowcase from '../components/FleetShowcase.astro';
+import WhyChooseUs from '../components/WhyChooseUs.astro';
+import Fleet from '../components/Fleet.astro';
+import Testimonials from '../components/Testimonials.astro';
+import BookingForm from '../components/BookingForm.astro';
+import FAQ from '../components/FAQ.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { site } from '../data/site';
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  description: site.tagline,
+  url: site.website,
+  telephone: site.phone,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Bloc 61, Carthage International Airport',
+    addressLocality: 'Tunis',
+    postalCode: '1080',
+    addressCountry: 'TN',
+  },
+  priceRange: '$$$',
+  areaServed: 'Tunisia',
+  image: `${site.website}/logo.svg`,
+};
+---
+
+<Layout
+  title={`${site.name} | Luxury Chauffeur & Airport Transfers Tunisia`}
+  description={`${site.tagline}. Airport transfers, nationwide transportation, corporate travel. Call ${site.phone}.`}
+>
+  <Header />
+  <main class="site-main">
+    <Hero />
+    <FleetShowcase />
+    <WhyChooseUs />
+    <Fleet />
+    <Testimonials />
+    <BookingForm />
+    <FAQ />
+    <Contact />
+  </main>
+  <Footer />
+  <WhatsAppFloat />
+
+  <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+</Layout>

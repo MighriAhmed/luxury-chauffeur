@@ -1,0 +1,59 @@
+---
+import { translations } from '../i18n/translations';
+
+const mapsKey = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY ?? '';
+const hubsData = translations.en.booking.hubs;
+const hubs = [
+  { city: 'Tunis', key: 'booking.hubs.tunis', label: hubsData.tunis },
+  { city: 'Hammamet', key: 'booking.hubs.hammamet', label: hubsData.hammamet },
+  { city: 'Sousse', key: 'booking.hubs.sousse', label: hubsData.sousse },
+  { city: 'Sfax', key: 'booking.hubs.sfax', label: hubsData.sfax },
+  { city: 'Djerba', key: 'booking.hubs.djerba', label: hubsData.djerba },
+  { city: 'Sahara', key: 'booking.hubs.sahara', label: hubsData.sahara },
+];
+---
+
+<div class="premium-card overflow-hidden">
+  <div class="border-b border-gold-subtle/60 bg-charcoal/80 px-5 py-4">
+    <p class="section-label" data-i18n="booking.mapCoverage">Coverage</p>
+    <p class="mt-1 font-display text-lg font-semibold text-champagne" data-i18n="booking.mapTitle">Nationwide Tunisia</p>
+    <p class="mt-1 text-xs text-muted" data-i18n="booking.mapSub">Private chauffeur service across all major destinations</p>
+  </div>
+  <div class="relative bg-obsidian">
+    <div
+      id="tunisia-google-map"
+      class="min-h-[220px] w-full sm:min-h-[280px]"
+      data-api-key={mapsKey}
+      role="img"
+      aria-label="Interactive map of Tunisia chauffeur coverage"
+      data-i18n-aria="booking.mapAlt"
+    >
+      {!mapsKey && (
+        <div class="flex min-h-[220px] items-center justify-center px-6 py-8 sm:min-h-[280px]">
+          <img
+            src="/tunisia-map.svg"
+            alt="Map of Tunisia"
+            class="mx-auto h-auto w-full max-w-[220px]"
+            width="220"
+            height="358"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      )}
+    </div>
+  </div>
+  <ul class="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-gold-subtle/60 bg-charcoal/40 px-5 py-5">
+    {hubs.map((hub) => (
+      <li class="flex items-start gap-2">
+        <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold" aria-hidden="true" />
+        <span>
+          <span class="block text-xs font-semibold text-champagne">{hub.city}</span>
+          <span class="block text-[0.65rem] text-muted" data-i18n={hub.key}>{hub.label}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+{mapsKey && <script src="/scripts/tunisia-map.js" defer />}

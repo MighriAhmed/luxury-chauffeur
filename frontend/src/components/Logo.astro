@@ -1,0 +1,33 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  variant?: 'default' | 'footer' | 'large';
+}
+
+const { variant = 'default' } = Astro.props;
+
+const sizes = {
+  default: { img: 'h-9 w-9 sm:h-10 sm:w-10', text: 'text-base sm:text-xl', sub: 'hidden sm:block text-[0.5rem]' },
+  footer: { img: 'h-10 w-10', text: 'text-xl', sub: 'text-[0.55rem]' },
+  large: { img: 'h-14 w-14', text: 'text-2xl sm:text-3xl', sub: 'text-[0.6rem]' },
+};
+
+const s = sizes[variant];
+---
+
+<a href="/" class="group flex min-w-0 max-w-[min(100%,12rem)] shrink items-center gap-2.5 transition hover:opacity-95 sm:max-w-none sm:gap-3">
+  <img
+    src={site.logo}
+    alt=""
+    width="44"
+    height="44"
+    class={`${s.img} shrink-0 rounded-lg object-contain ring-1 ring-gold/30 transition group-hover:ring-gold/50`}
+  />
+  <span class="flex min-w-0 flex-col leading-tight">
+    <span class={`truncate font-display font-semibold tracking-wide text-champagne ${s.text}`}>
+      {site.shortName}<span class="text-gold">{site.accentName}</span>
+    </span>
+    <span class={`${s.sub} font-bold uppercase tracking-[0.2em] text-muted`}>Tunisia · 24/7</span>
+  </span>
+</a>

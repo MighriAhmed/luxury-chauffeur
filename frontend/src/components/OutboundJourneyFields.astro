@@ -1,0 +1,48 @@
+---
+interface Props {
+  idPrefix: string;
+  pickupName: string;
+  dropoffName: string;
+  required?: boolean;
+}
+
+const { idPrefix, pickupName, dropoffName, required = true } = Astro.props;
+---
+
+<div id={`${idPrefix}-outbound-journey`} class="journey-section space-y-5" data-outbound-section>
+  <p id={`${idPrefix}-outbound-journey-label`} class="journey-section-label hidden" data-outbound-label data-i18n="booking.outboundJourney">
+    Outbound Journey
+  </p>
+  <div>
+    <label for={`${idPrefix}-pickup`} class="mb-1.5 flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-wider text-muted">
+      <svg class="h-3.5 w-3.5 shrink-0 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+      <span data-i18n="booking.pickup">Pickup Location *</span>
+    </label>
+    <input
+      type="text"
+      id={`${idPrefix}-pickup`}
+      name={pickupName}
+      data-outbound-pickup
+      {...(required ? { required: true } : {})}
+      data-i18n-placeholder="booking.pickupPh"
+      placeholder="e.g. Tunis-Carthage Airport"
+      class="input-luxury"
+    />
+  </div>
+  <div>
+    <label for={`${idPrefix}-dropoff`} class="mb-1.5 flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-wider text-muted">
+      <svg class="h-3.5 w-3.5 shrink-0 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+      <span data-i18n="booking.dropoff">Drop-off Location *</span>
+    </label>
+    <input
+      type="text"
+      id={`${idPrefix}-dropoff`}
+      name={dropoffName}
+      data-outbound-dropoff
+      {...(required ? { required: true } : {})}
+      data-i18n-placeholder="booking.dropoffPh"
+      placeholder="e.g. Sidi Bou Said"
+      class="input-luxury"
+    />
+  </div>
+</div>
